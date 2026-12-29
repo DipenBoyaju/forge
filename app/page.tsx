@@ -96,7 +96,7 @@ export default function Home() {
 
               {
                 isSignedIn ? (
-                  <Button onClick={handleSubmit} disabled={!prompt.trim} className="h-8 rounded-full px-5 font-semibold" variant={prompt.trim() ? "default" : "secondary"}>Generate</Button>
+                  <Button onClick={handleSubmit} disabled={!prompt.trim()} className="h-8 rounded-full px-5 font-semibold" variant={prompt.trim() ? "default" : "secondary"}>Generate</Button>
                 ) : (
                   <SignInButton mode="modal">
                     <Button className="h-8 rounded-full bg-white px-5 font-semibold">
