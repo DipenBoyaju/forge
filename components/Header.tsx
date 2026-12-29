@@ -1,9 +1,12 @@
+"use client";
+
 import { Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
 import { ArrowRight, Zap } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 import { Button } from './ui/button'
+import PricingModal from './PricingModal';
 
 const Header = () => {
   return (
@@ -16,10 +19,14 @@ const Header = () => {
         <div className="flex items-center gap-5">
           <Show when="signed-in">
             <Link href={"/projects"} className='text-[13px] font-medium text-white/40 transition-colors hover:text-white/80'>Projects</Link>
-            <span className='inline-flex h-8 items-center gap-1.5 rounded-full border border-white/10 bg-white/5 text-xs text-white/70 px-3'>
-              <Zap className='h-3 w-3 fill-white/70' />
-              3 / 40 credits
-            </span>
+
+            <PricingModal>
+              <span className='inline-flex h-8 items-center gap-1.5 rounded-full border border-white/10 bg-white/5 text-xs text-white/70 px-3'>
+                <Zap className='h-3 w-3 fill-white/70' />
+                3 / 40 credits
+              </span>
+            </PricingModal>
+
             <UserButton />
           </Show>
 

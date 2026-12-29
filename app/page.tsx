@@ -5,7 +5,7 @@ import { BlueTitle, GrayTitle, SectionHeading, SectionLabel } from "@/components
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FEATURES, PLACEHOLDERS, STEPS, SUGGESTIONS } from "@/lib/data";
-import { SignInButton, useAuth } from "@clerk/nextjs";
+import { PricingTable, SignInButton, useAuth } from "@clerk/nextjs";
 import { cn } from "cn";
 import { ArrowRight, ChevronRight, Zap } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -301,8 +301,18 @@ export default function Home() {
             No credit card required. Upgrade or downgrade anytime.</p>
         </div>
 
-        <div className="mx-auto max-w-3xl">
-
+        <div className="mx-auto max-w-5xl">
+          <PricingTable
+            checkoutProps={{
+              appearance: {
+                elements: {
+                  drawerRoot: {
+                    zIndex: 2000,
+                  }
+                }
+              }
+            }}
+          />
         </div>
       </section>
 
